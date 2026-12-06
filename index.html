@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riwayat Hidup – Luthfie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080f; --surface:rgba(255,255,255,.05); --line:rgba(255,255,255,.1);
+  --ink:#f3f1f8; --muted:#a3a2bb; --a:#ff5d8f; --b:#ffb347; --c:#6c8cff; --glow:rgba(255,93,143,.2);
+  --display:"Syne","Trebuchet MS",system-ui,sans-serif;
+  --body:"Manrope","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f3f4f8; --surface:rgba(255,255,255,.85); --line:rgba(15,15,45,.1);
+  --ink:#14142b; --muted:#5d5d7a; --a:#e0356f; --b:#d9820c; --c:#4a63e8; --glow:rgba(224,53,111,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:8px}
+
+/* Latar */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;width:50vmax;height:50vmax;border-radius:50%;filter:blur(120px);opacity:.3}
+.bg i:nth-child(1){background:var(--a);top:-22vmax;right:-14vmax;animation:drift 24s ease-in-out infinite alternate}
+.bg i:nth-child(2){background:var(--c);bottom:-26vmax;left:-16vmax;animation:drift 30s ease-in-out infinite alternate-reverse}
+.bg b{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 65%);will-change:transform}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--a),var(--b));z-index:60}
+
+/* Navigasi */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;align-items:center;padding:6px;border-radius:99px;border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:calc(100vw - 20px)}
+nav a,nav button{font:600 .85rem var(--body);text-decoration:none;color:var(--muted);padding:8px 13px;border-radius:99px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+nav a:hover,nav button:hover{color:var(--ink)}
+nav a.active{color:var(--ink);background:var(--glow)}
+nav .sep{width:1px;height:18px;background:var(--line);margin:0 4px}
+@media (max-width:760px){nav a:not(.keep){display:none}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(110deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:center;gap:56px;padding:120px 20px 70px}
+.hero-text{display:flex;flex-direction:column;gap:26px}
+.status{align-self:flex-start;display:inline-flex;gap:10px;align-items:center;font-size:.88rem;font-weight:600;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#37e6a0;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #37e6a0}70%,100%{box-shadow:0 0 0 10px transparent}}
+h1{font:800 clamp(2.5rem,8vw,6rem)/.98 var(--display);letter-spacing:-.045em}
+h1 .w{display:inline-block;white-space:nowrap;margin-right:.2em;overflow:hidden;padding-bottom:.08em}
+h1 .l{display:inline-block;transform:translateY(110%);animation:rise .85s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*50ms + 150ms);transition:color .2s,transform .25s}
+h1 .l:hover{color:var(--a);transform:translateY(-6px)!important}
+@keyframes rise{to{transform:none}}
+.role{font:700 clamp(1.1rem,2.8vw,1.6rem) var(--display);color:var(--muted);min-height:1.5em}
+.role b{font-weight:700;background:linear-gradient(110deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role::after{content:"";display:inline-block;width:3px;height:1em;background:var(--b);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:52ch;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:700 .95rem var(--body);padding:14px 24px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:linear-gradient(120deg,var(--a),var(--b));border-color:transparent;color:#1a0b14;box-shadow:0 12px 32px -10px var(--a)}
+
+/* Tumpukan foto yang berganti sendiri */
+.deckwrap{perspective:1100px}
+.deck{position:relative;aspect-ratio:4/5;transition:transform .25s ease-out;transform-style:preserve-3d}
+.ph{position:absolute;inset:0;margin:0;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 34px 60px -26px rgba(0,0,0,.6);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;user-select:none}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;font-weight:700;color:#fff;background:linear-gradient(transparent,rgba(5,6,14,.75))}
+.ph figcaption:empty{display:none}
+.ph[data-pos="0"]{transform:none;z-index:4}
+.ph[data-pos="1"]{transform:translate(20px,-12px) rotate(4deg) scale(.95);z-index:3}
+.ph[data-pos="2"]{transform:translate(-20px,-24px) rotate(-5deg) scale(.9);z-index:2}
+.ph[data-pos="3"]{transform:translate(0,-34px) scale(.85);z-index:1;opacity:.55}
+.ph[data-pos="x"]{transform:translateY(-38px) scale(.8);opacity:0;z-index:0;pointer-events:none}
+.ph.out{transform:translate(125%,8%) rotate(14deg)!important;opacity:0!important}
+.deck-ui{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.dots{display:flex;gap:7px;flex-wrap:wrap}
+.dots button{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:var(--line);cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:26px;background:linear-gradient(90deg,var(--a),var(--b))}
+.mini{font:600 .82rem var(--body);padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.mini:hover{border-color:var(--b)}
+
+/* Pita alat */
+.band{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--surface)}
+.track{display:flex;gap:46px;width:max-content;animation:run 34s linear infinite}
+.track span{font:700 1.2rem var(--display);color:var(--muted);white-space:nowrap}
+.track span::before{content:"✦";color:var(--a);margin-right:46px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* Bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding:80px 0 30px}
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .3s}
+.card:hover{border-color:color-mix(in srgb,var(--a) 45%,var(--line))}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(440px circle at var(--mx,50%) var(--my,-60%),var(--glow),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card>*{position:relative}
+.s8{grid-column:span 8}.s4{grid-column:span 4}.s12{grid-column:span 12}
+@media (max-width:900px){.s8,.s4{grid-column:span 12}}
+h2{font:800 1.3rem var(--display);letter-spacing:-.02em;margin-bottom:22px}
+.about p{font-size:1.15rem;line-height:1.7}
+
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary h3{font:700 1.1rem var(--display);letter-spacing:-.02em}
+summary small{grid-column:1;color:var(--muted);font-size:.9rem}
+summary::after{content:"+";grid-column:2;grid-row:1/3;font:500 1.6rem var(--display);color:var(--a);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul{padding:0 0 18px 20px;display:grid;gap:6px;color:var(--muted)}
+details li::marker{color:var(--b)}
+
+/* Keahlian */
+.skills{display:grid;gap:18px}
+.skill-top{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;margin-bottom:7px}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 0 16px var(--a);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+/* Galeri: slider otomatis */
+.galeri{padding:50px 0 30px}
+.galeri h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+.hint{color:var(--muted);font-size:.92rem;margin-bottom:22px;max-width:70ch}
+.slider{position:relative;aspect-ratio:16/9;border-radius:32px;overflow:hidden;border:1px solid var(--line);background:#0b0c16;touch-action:pan-y;outline-offset:4px}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.on img{animation:kb 8s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:80px 30px 38px;color:#fff;font:700 clamp(1rem,2.4vw,1.6rem) var(--display);background:linear-gradient(transparent,rgba(5,6,14,.82))}
+.s-ui{position:absolute;right:18px;top:18px;z-index:3;display:flex;gap:8px;align-items:center}
+.s-ui button,.cnt{height:44px;min-width:44px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);background:rgba(10,12,28,.55);backdrop-filter:blur(8px);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.cnt{cursor:default;font-size:.85rem}
+.s-ui button:hover{background:var(--a);border-color:var(--a)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.18);z-index:3}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+.slider.play .bar i{animation:fill var(--dur,5.5s) linear forwards}
+.slider.hov .bar i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.thumbs{position:relative;display:flex;gap:10px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+.thumb{position:relative;flex:none;width:104px}
+.thumb .pilih{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:2px solid transparent;opacity:.5;padding:0;cursor:pointer;background:none;transition:opacity .25s,border-color .25s}
+.thumb.on .pilih{opacity:1;border-color:var(--a)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .hapus{position:absolute;top:-8px;right:-6px;z-index:2;width:24px;height:24px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(10,12,28,.88);color:#fff;font-size:.72rem;cursor:pointer;display:grid;place-items:center}
+.thumb .hapus:hover{background:var(--a);border-color:var(--a)}
+.galeri .aksi{margin-top:14px}
+
+/* Kontak */
+.contact{text-align:center;padding:60px 30px}
+.contact .mail{display:inline-block;font:800 clamp(1.3rem,4.6vw,3rem) var(--display);letter-spacing:-.03em;text-decoration:none;word-break:break-all;margin:6px 0 26px;transition:color .2s}
+.contact .mail:hover{color:var(--a)}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0 40px}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:100px}
+  .deckwrap{max-width:340px;width:100%;justify-self:center}
+}
+@media (max-width:600px){.slider{aspect-ratio:4/3;border-radius:24px}.thumb{width:84px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .l{transform:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--ink:#000;--muted:#333;--line:#ccc;--surface:#fff}
+  .bg,nav,.progress,.band,.cta,.deck-ui,.galeri{display:none}
+  .hero{min-height:0;padding:20px;grid-template-columns:1fr 200px}
+  h1 .l{transform:none}
+  .ph:not([data-pos="0"]){display:none}
+  .ph[data-pos="0"]{transform:none}
+  .card{border:1px solid #ccc;break-inside:avoid;backdrop-filter:none}
+  .s8,.s4{grid-column:span 12}
+  .meter i{width:var(--w)!important}
+  .grad{color:#000;background:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><b id="glow"></b></div>
+<div class="progress" id="progress"></div>
+
+<nav aria-label="Navigasi utama" id="menu">
+  <a href="#tentang" class="keep">Tentang</a>
+  <a href="#pendidikan">Pendidikan</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#kontak" class="keep">Kontak</a>
+  <span class="sep"></span>
+  <button id="tema" type="button" aria-label="Ganti tema terang atau gelap">Tema</button>
+</nav>
+
+<header class="wrap hero">
+  <div class="hero-text">
+    <p class="status" id="status"></p>
+    <h1 id="nama" aria-label=""></h1>
+    <p class="role" id="peran" aria-live="off"></p>
+    <p class="lead" id="lead"></p>
+    <div class="cta">
+      <a class="btn main" href="#kontak">Hubungi saya</a>
+      <a class="btn" href="#galeri">Lihat galeri</a>
+      <button class="btn" id="cetak" type="button">Unduh PDF</button>
+    </div>
+  </div>
+  <div class="deckwrap" id="deckwrap">
+    <div class="deck" id="deck" role="group" aria-label="Foto profil yang berganti otomatis"></div>
+    <div class="deck-ui">
+      <div class="dots" id="dDots"></div>
+      <button class="mini" id="dTambah" type="button">Tambah foto</button>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main class="wrap">
+  <div class="bento">
+    <section class="card about s12" id="tentang"><h2>Tentang saya</h2><p id="tentangIsi"></p></section>
+    <section class="card s8" id="pendidikan"><h2>Pendidikan</h2><div id="sekolah"></div></section>
+    <section class="card s4" id="keahlian"><h2>Keahlian utama</h2><div class="skills" id="skills"></div></section>
+  </div>
+
+  <section class="galeri" id="galeri" aria-label="Galeri foto">
+    <h2>Galeri <span class="grad">momen</span></h2>
+    <p class="hint" id="hint"></p>
+    <div class="slider play" id="slider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Galeri foto otomatis">
+      <div id="slides"></div>
+      <div class="s-ui">
+        <span class="cnt" id="cnt" aria-live="polite"></span>
+        <button id="gPrev" type="button" aria-label="Foto sebelumnya">‹</button>
+        <button id="gPlay" type="button" aria-label="Jeda pergantian otomatis" aria-pressed="true">❚❚</button>
+        <button id="gNext" type="button" aria-label="Foto berikutnya">›</button>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="aksi"><button class="mini" id="gTambah" type="button">Tambah foto ke galeri</button></div>
+  </section>
+
+  <div class="bento" style="padding-top:20px">
+    <section class="card s12 contact" id="kontak">
+      <h2>Mari bekerja sama</h2>
+      <a class="mail" id="mail"></a>
+      <div class="links" id="links"></div>
+    </section>
+  </div>
+</main>
+<input type="file" id="picker" accept="image/*" multiple hidden>
+<footer>Dibuat dengan HTML, CSS, dan JavaScript · <span id="tahun"></span></footer>
+
+<script>
+/* ====== EDIT DATA DI SINI ====== */
+const CV = {
+  judulHalaman: "Riwayat Hidup – Luthfie",   // judul di tab browser
+  nama: "Riwayat Hidup",
+  status: "Terbuka untuk pekerjaan baru",
+  peran: ["Muhammad Luthfie Hiqmah", "2657201028", "Sistem Informasi"],
+  lead: "Saya membuat Website ini untuk dapat melihat Riwayat Hidup saya agar lebih cepat dan enak dilihat.",
+  tentang: "Saya berasal dari Bengkulu dan mencoba masuk ke dunia percodingan,pertama kali mencoba saya masuk ke SMK 1 kota Bengkulu dengan jurusan Pengembangan Perangkat lunak dan gim,di sana saya pertama kali mengetahui apa itu Cocing dan berbagai bahasa pemrograman,dan akhirnya saya tertarik dengan semua itu makanya saya sekarang masuk ke perkuliahan dengan mengambil prodi Sistem Informasi.",
+  email: "mluthfie876@gmail.com",
+  /* Media sosial: cukup tulis username atau nomor, alamat lengkapnya dibuat otomatis.
+     jenis yang tersedia: instagram, tiktok, whatsapp, github, linkedin
+     (untuk alamat lain, ganti dengan { teks: "Nama", href: "https://alamat-lengkap" }) */
+  tautan: [
+    { teks: "Instagram", jenis: "instagram", id: "zr_xx09" },
+    { teks: "TikTok",    jenis: "tiktok",    id: "kppl17" },
+    { teks: "WhatsApp",  jenis: "whatsapp",  id: "6283842986742" }
+  ],
+
+  /* FOTO: taruh file gambar di folder yang sama, lalu tulis namanya.
+     Kosongkan untuk memakai foto contoh. Semua foto berganti otomatis. */
+  fotoProfil: [
+    { src: "foto newww.jpeg", ket: "" },
+    { src: "foto neww.jpeg", ket: "" }
+  ],
+  galeri: [
+    { src: "paskib.jpeg", ket: "Paskib Smea 2024" },
+    { src: "teknik 1.jpeg", ket: "Foto Kelas Si" }
+  ],
+  detikGaleri: 5.5,   // lama tiap foto galeri tampil (detik)
+  detikProfil: 3.6,   // lama tiap foto profil tampil (detik)
+
+  pendidikan: [
+    { judul: "S1 Sistem Informasi", tempat: "Universitas Muhammadiyah Bengkulu", waktu: "2026", poin: [] },
+    { judul: "SMK Negeri 1 Kota Bengkulu", tempat: "Pengembangan Perangkat Lunak dan Gim", waktu: "2022 – 2025", poin: ["Lulus dengan predikat sangat baik"] },
+    { judul: "SMP Negeri 13 Kota Bengkulu", tempat: "Sekolah Menengah Pertama", waktu: "2019 – 2022", poin: [] }
+  ],
+  keahlian: [
+    { nama: "Microsoft Word", nilai: 85 },
+    { nama: "Microsoft Excel", nilai: 70 },
+    { nama: "Microsoft PPT", nilai: 90 },
+    { nama: "HTML & CSS", nilai: 80 }
+  ],
+  alat: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Figma", "Git", "SQL", "Tailwind", "Next.js"]
+};
+/* ====== AKHIR DATA ====== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Teks dasar ---------- */
+document.title = CV.judulHalaman;
+const h1 = $("#nama");
+h1.setAttribute("aria-label", CV.nama);
+let idx = 0;
+h1.innerHTML = CV.nama.split(" ").map(w =>
+  `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="l" style="--i:${idx++}">${esc(c)}</span>`).join("")}</span>`
+).join(" ");
+$("#status").textContent = CV.status;
+$("#lead").textContent = CV.lead;
+$("#tentangIsi").textContent = CV.tentang;
+$("#tahun").textContent = new Date().getFullYear();
+$("#mail").textContent = CV.email;
+$("#mail").href = "mailto:" + CV.email;
+const alamatTautan = t => {
+  const id = String(t.id || "").trim().replace(/^@/, "");
+  const bentuk = {
+    instagram: () => `https://www.instagram.com/${id}/`,
+    tiktok:    () => `https://www.tiktok.com/@${id}`,
+    github:    () => `https://github.com/${id}`,
+    linkedin:  () => `https://www.linkedin.com/in/${id}`,
+    whatsapp:  () => {
+      let no = id.replace(/\D/g, "");               // buang spasi, +, dan tanda hubung
+      if (no.startsWith("0")) no = "62" + no.slice(1); // 0838... menjadi 62838...
+      return `https://wa.me/${no}` + (t.pesan ? `?text=${encodeURIComponent(t.pesan)}` : "");
+    }
+  };
+  return t.href || (bentuk[t.jenis] ? bentuk[t.jenis]() : "#");
+};
+$("#links").innerHTML = CV.tautan.map(t =>
+  `<a class="btn" href="${esc(alamatTautan(t))}" target="_blank" rel="noopener noreferrer">${esc(t.teks)}</a>`).join("");
+
+(function ketik() {
+  const el = $("#peran");
+  if (reduce) { el.textContent = CV.peran[0]; return; }
+  let i = 0, j = 0, hapus = false;
+  (function langkah() {
+    const k = CV.peran[i];
+    el.innerHTML = `<b>${esc(k.slice(0, j))}</b>`;
+    if (!hapus && j === k.length) { hapus = true; return setTimeout(langkah, 1700); }
+    if (hapus && j === 0) { hapus = false; i = (i + 1) % CV.peran.length; }
+    j += hapus ? -1 : 1;
+    setTimeout(langkah, hapus ? 35 : 75);
+  })();
+})();
+
+const alat = CV.alat.map(a => `<span>${esc(a)}</span>`).join("");
+$("#track").innerHTML = alat + alat;
+
+const akordeon = (data, nama) => data.map((d, i) => {
+  const poin = d.poin || [];
+  return `
+  <details name="${nama}" ${i === 0 ? "open" : ""}>
+    <summary><h3>${esc(d.judul)}</h3><small>${esc(d.tempat)} · ${esc(d.waktu)}</small></summary>
+    ${poin.length ? "<ul>" + poin.map(p => `<li>${esc(p)}</li>`).join("") + "</ul>" : ""}
+  </details>`;
+}).join("");
+$("#sekolah").innerHTML = akordeon(CV.pendidikan, "sekolah");
+
+$("#skills").innerHTML = CV.keahlian.map(k => `
+  <div>
+    <div class="skill-top"><span>${esc(k.nama)}</span><span>${k.nilai}%</span></div>
+    <div class="meter" role="img" aria-label="${esc(k.nama)} ${k.nilai} persen"><i style="--w:${k.nilai}%"></i></div>
+  </div>`).join("");
+
+/* ---------- Foto contoh & unggah pratinjau ---------- */
+function contoh(i, teks, w, h) {
+  const hue = (i * 57 + 330) % 360;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue} 85% 62%)"/><stop offset="1" stop-color="hsl(${hue + 55} 70% 36%)"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w * .78}" cy="${h * .24}" r="${h * .2}" fill="rgba(255,255,255,.15)"/><circle cx="${w * .2}" cy="${h * .7}" r="${h * .12}" fill="rgba(255,255,255,.1)"/><text x="${w * .07}" y="${h * .5}" font-family="Arial,sans-serif" font-weight="800" font-size="${h * .1}" fill="rgba(255,255,255,.9)">${teks}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+const baca = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+const picker = $("#picker");
+let untuk = "deck";
+/* Penyimpanan foto galeri di browser (IndexedDB) */
+const DB = {
+  buka: () => new Promise((ok, gagal) => {
+    const r = indexedDB.open("riwayat-hidup", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("galeri", { keyPath: "id", autoIncrement: true });
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => gagal(r.error);
+  }),
+  async jalan(mode, fn) {
+    const db = await this.buka();
+    return new Promise((ok, gagal) => {
+      const t = db.transaction("galeri", mode);
+      const req = fn(t.objectStore("galeri"));
+      t.oncomplete = () => { db.close(); ok(req.result); };
+      t.onerror = t.onabort = () => { db.close(); gagal(t.error); };
+    });
+  },
+  semua: () => DB.jalan("readonly", st => st.getAll()),
+  tambah: item => DB.jalan("readwrite", st => st.add(item)),
+  hapus: id => DB.jalan("readwrite", st => st.delete(id))
+};
+
+/* Perkecil foto (maks. 1600 px) supaya hemat tempat */
+function kecilkan(dataUrl, maks = 1600) {
+  return new Promise(ok => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, maks / Math.max(im.width, im.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(im.width * k);
+      c.height = Math.round(im.height * k);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(im, 0, 0, c.width, c.height);
+      ok(c.toDataURL("image/jpeg", .85));
+    };
+    im.onerror = () => ok(dataUrl);
+    im.src = dataUrl;
+  });
+}
+
+async function terima(files, tujuan) {
+  const arr = [...files].filter(f => f.type.startsWith("image/"));
+  if (!arr.length) return;
+  const urls = await Promise.all(arr.map(baca));
+
+  if (tujuan === "deck") {
+    const baru = urls.map(src => ({ src, ket: "" }));
+    fotoDeck = deckContoh ? baru : fotoDeck.concat(baru);
+    deckContoh = false;
+    gambarDeck();
+    return;
+  }
+
+  /* Galeri: perkecil, simpan di browser, lalu tampilkan */
+  const baru = [];
+  for (let i = 0; i < urls.length; i++) {
+    const src = await kecilkan(urls[i]);
+    const ket = arr[i].name.replace(/\.[^.]+$/, "");
+    const item = { src, ket, milik: true };
+    try { item.id = await DB.tambah({ src, ket }); } catch (e) {}
+    baru.push(item);
+  }
+  const mulai = galContoh ? 0 : gal.length;
+  gal = galContoh ? baru : gal.concat(baru);
+  galContoh = false;
+  gambarGaleri();
+  pergi(mulai);
+}
+picker.addEventListener("change", () => { terima(picker.files, untuk); picker.value = ""; });
+const pilih = t => { untuk = t; picker.click(); };
+const bolehDrop = (el, t) => {
+  el.addEventListener("dragover", e => e.preventDefault());
+  el.addEventListener("drop", e => { e.preventDefault(); terima(e.dataTransfer.files, t); });
+};
+
+/* ---------- Tumpukan foto profil (berganti otomatis) ---------- */
+let deckContoh = !CV.fotoProfil.length;
+let fotoDeck = deckContoh
+  ? Array.from({ length: 4 }, (_, i) => ({ src: contoh(i, "Foto " + (i + 1), 800, 1000), ket: "" }))
+  : CV.fotoProfil.map(f => ({ ...f }));
+const deck = $("#deck"), deckwrap = $("#deckwrap");
+let dOrder = [], sibuk = false, dJeda = false, dTimer;
+
+function gambarDeck() {
+  deck.innerHTML = fotoDeck.map((f, i) =>
+    `<figure class="ph" data-id="${i}"><img src="${esc(f.src)}" alt="${esc(f.ket || "Foto " + CV.nama + " " + (i + 1))}" draggable="false"><figcaption>${esc(f.ket || "")}</figcaption></figure>`).join("");
+  dOrder = fotoDeck.map((_, i) => i);
+  aturDeck();
+}
+function aturDeck() {
+  $$(".ph", deck).forEach(el => {
+    const p = dOrder.indexOf(+el.dataset.id);
+    el.dataset.pos = p < 4 ? p : "x";
+  });
+  $("#dDots").innerHTML = fotoDeck.map((_, i) =>
+    `<button type="button" class="${i === dOrder[0] ? "on" : ""}" data-id="${i}" aria-label="Tampilkan foto ${i + 1}"></button>`).join("");
+}
+function majuDeck() {
+  if (sibuk || fotoDeck.length < 2) return;
+  sibuk = true;
+  const depan = $(`.ph[data-id="${dOrder[0]}"]`, deck);
+  depan.classList.add("out");
+  setTimeout(() => {
+    depan.classList.remove("out");
+    dOrder.push(dOrder.shift());
+    aturDeck();
+    sibuk = false;
+  }, 480);
+}
+function mulaiDeck() {
+  clearInterval(dTimer);
+  if (reduce) return;
+  dTimer = setInterval(() => { if (!dJeda && !document.hidden) majuDeck(); }, CV.detikProfil * 1000);
+}
+deck.addEventListener("click", e => { if (e.target.closest(".ph")) { majuDeck(); mulaiDeck(); } });
+$("#dDots").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = dOrder.indexOf(+b.dataset.id);
+  dOrder = dOrder.slice(k).concat(dOrder.slice(0, k));
+  aturDeck(); mulaiDeck();
+});
+deckwrap.addEventListener("mouseenter", () => dJeda = true);
+deckwrap.addEventListener("mouseleave", () => { dJeda = false; deck.style.transform = ""; });
+deckwrap.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse" || reduce) return;
+  const r = deckwrap.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  deck.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+});
+$("#dTambah").addEventListener("click", () => pilih("deck"));
+bolehDrop(deckwrap, "deck");
+gambarDeck(); mulaiDeck();
+
+/* ---------- Galeri: slider otomatis ---------- */
+let galContoh = !CV.galeri.length;
+const buatContohGaleri = () => Array.from({ length: 6 }, (_, i) => ({
+  src: contoh(i + 2, "Foto contoh " + (i + 1), 1600, 900),
+  ket: "Foto contoh " + (i + 1) + " · ganti dengan foto Anda"
+}));
+let gal = galContoh ? buatContohGaleri() : CV.galeri.map(f => ({ ...f }));
+let gi = 0, main = !reduce;
+const slider = $("#slider");
+slider.style.setProperty("--dur", CV.detikGaleri + "s");
+
+function gambarGaleri() {
+  $("#slides").innerHTML = gal.map((f, i) =>
+    `<figure class="slide" role="group" aria-roledescription="slide" aria-label="${i + 1} dari ${gal.length}"><img src="${esc(f.src)}" alt="${esc(f.ket)}" ${i ? 'loading="lazy"' : ""}><figcaption>${esc(f.ket)}</figcaption></figure>`).join("");
+  $("#thumbs").innerHTML = gal.map((f, i) =>
+    `<div class="thumb"><button type="button" class="pilih" data-i="${i}" aria-label="Foto ${i + 1}: ${esc(f.ket)}"><img src="${esc(f.src)}" alt=""></button>${f.milik ? `<button type="button" class="hapus" data-i="${i}" aria-label="Hapus foto ${i + 1}">✕</button>` : ""}</div>`).join("");
+  const ada = gal.some(f => f.milik);
+  $("#hint").textContent = galContoh
+    ? "Ini foto contoh. Klik “Tambah foto ke galeri” atau seret foto ke sini; foto yang Anda tambahkan tersimpan di browser ini. Agar tampil untuk semua pengunjung, tulis nama file di data galeri pada kode."
+    : "Foto berganti sendiri. Arahkan kursor untuk menjeda, atau gunakan tombol panah." +
+      (ada ? " Foto yang ditambahkan lewat tombol hanya tersimpan di browser ini; klik ✕ pada gambar kecil untuk menghapusnya." : "");
+  pergi(Math.min(gi, gal.length - 1));
+}
+function ulangBar() {
+  slider.classList.remove("play");
+  void slider.offsetWidth;
+  if (main) slider.classList.add("play");
+}
+function pergi(i) {
+  gi = (i + gal.length) % gal.length;
+  $$(".slide").forEach((s, k) => s.classList.toggle("on", k === gi));
+  const tombol = $$("#thumbs .thumb");
+  tombol.forEach((b, k) => { b.classList.toggle("on", k === gi); $(".pilih", b).toggleAttribute("aria-current", k === gi); });
+  $("#cnt").textContent = (gi + 1) + " / " + gal.length;
+  const t = tombol[gi], tw = $("#thumbs");
+  if (t) tw.scrollTo({ left: t.offsetLeft - tw.clientWidth / 2 + t.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+  ulangBar();
+}
+$("#bar").addEventListener("animationend", () => { if (main) pergi(gi + 1); });
+$("#gNext").onclick = () => pergi(gi + 1);
+$("#gPrev").onclick = () => pergi(gi - 1);
+$("#gPlay").onclick = e => {
+  main = !main;
+  e.currentTarget.textContent = main ? "❚❚" : "▶";
+  e.currentTarget.setAttribute("aria-pressed", main);
+  e.currentTarget.setAttribute("aria-label", main ? "Jeda pergantian otomatis" : "Putar pergantian otomatis");
+  ulangBar();
+};
+async function hapusFoto(i) {
+  const f = gal[i];
+  if (!f || !f.milik || !confirm("Hapus foto ini dari galeri?")) return;
+  if (f.id != null) { try { await DB.hapus(f.id); } catch (e) {} }
+  gal.splice(i, 1);
+  if (!gal.length) { gal = buatContohGaleri(); galContoh = true; }
+  gambarGaleri();
+}
+$("#thumbs").addEventListener("click", e => {
+  const x = e.target.closest(".hapus");
+  if (x) return hapusFoto(+x.dataset.i);
+  const b = e.target.closest(".pilih");
+  if (b) pergi(+b.dataset.i);
+});
+slider.addEventListener("mouseenter", () => slider.classList.add("hov"));
+slider.addEventListener("mouseleave", () => slider.classList.remove("hov"));
+slider.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") pergi(gi + 1);
+  if (e.key === "ArrowLeft") pergi(gi - 1);
+});
+let x0 = null;
+slider.addEventListener("pointerdown", e => { x0 = e.clientX; });
+slider.addEventListener("pointerup", e => {
+  if (x0 === null) return;
+  const d = e.clientX - x0; x0 = null;
+  if (Math.abs(d) > 50 && !e.target.closest(".s-ui")) pergi(gi + (d < 0 ? 1 : -1));
+});
+$("#gTambah").addEventListener("click", () => pilih("galeri"));
+bolehDrop(slider, "galeri");
+gambarGaleri();
+(async () => {
+  try {
+    const tersimpan = await DB.semua();
+    if (!tersimpan.length) return;
+    const tambahan = tersimpan.map(f => ({ ...f, milik: true }));
+    gal = galContoh ? tambahan : gal.concat(tambahan);
+    galContoh = false;
+    gambarGaleri();
+  } catch (e) {}
+})();
+
+/* ---------- Efek umum ---------- */
+$$(".card").forEach(c => c.addEventListener("pointermove", e => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+}));
+if (!reduce) addEventListener("pointermove", e => {
+  $("#glow").style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+}, { passive: true });
+
+const io = new IntersectionObserver((es, ob) => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  $$(".meter i", e.target).forEach(b => b.style.width = b.style.getPropertyValue("--w"));
+  ob.unobserve(e.target);
+}), { threshold: .35 });
+io.observe($("#skills"));
+
+/* Menu menandai bagian yang sedang dibaca */
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const id = e.target.id === "keahlian" ? "pendidikan" : e.target.id;
+  $$("#menu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+["tentang", "pendidikan", "keahlian", "galeri", "kontak"].forEach(id => {
+  const el = $("#" + id);
+  if (el) spy.observe(el);
+});
+
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("#progress").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+}, { passive: true });
+
+/* Tema */
+const root = document.documentElement;
+let tema = "dark";
+try { tema = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+root.dataset.theme = tema;
+$("#tema").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("tema", root.dataset.theme); } catch (e) {}
+});
+
+/* Cetak / simpan PDF */
+$("#cetak").addEventListener("click", () => {
+  $$("details").forEach(d => d.open = true);
+  print();
+});
+</script>
+</body>
+</html>
